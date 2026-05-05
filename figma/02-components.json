@@ -1,0 +1,585 @@
+{
+  "components": {
+
+    "Navbar": {
+      "description": "Sticky glassmorphism top navigation bar",
+      "frame": { "width": 1440, "height": 80 },
+      "background": "rgba(3,7,18,0.70)",
+      "backdropBlur": "20px",
+      "borderBottom": "1px solid rgba(255,255,255,0.08)",
+      "position": "sticky top:0 z-index:100",
+      "padding": "0 32px",
+      "elements": {
+        "Logo": {
+          "type": "group",
+          "children": {
+            "LogoIcon": {
+              "type": "rectangle",
+              "size": "40x40",
+              "borderRadius": "12px",
+              "fill": "linear-gradient(135deg, #00F2FE, #4FACFE)",
+              "shadow": "0 0 20px rgba(0,242,254,0.40)",
+              "content": "🔮 emoji"
+            },
+            "LogoText": {
+              "type": "text",
+              "content": "PakRentals",
+              "font": "Outfit Bold 24px",
+              "color": "#FFFFFF",
+              "note": "'Rentals' part uses gradient text: linear-gradient(90deg, #00F2FE, #A18CD1, #FBC2EB)"
+            }
+          }
+        },
+        "NavLinks": {
+          "type": "group",
+          "gap": "24px",
+          "marginLeft": "40px",
+          "items": [
+            { "label": "Explore",   "font": "Plus Jakarta Sans SemiBold 14px", "color": "#94A3B8", "activeColor": "#00F2FE" },
+            { "label": "Showcase",  "font": "Plus Jakarta Sans SemiBold 14px", "color": "#94A3B8", "activeColor": "#A18CD1" }
+          ]
+        },
+        "RightActions": {
+          "type": "group",
+          "gap": "16px",
+          "items": {
+            "InboxIcon": {
+              "type": "circle",
+              "size": "40x40",
+              "fill": "rgba(15,23,42,0.40)",
+              "border": "1px solid rgba(255,255,255,0.08)",
+              "backdropBlur": "24px",
+              "icon": "envelope SVG 20x20 stroke #94A3B8",
+              "badge": { "size": "16x16", "fill": "#3B82F6", "border": "2px solid #030712", "font": "8px bold white" }
+            },
+            "NotificationIcon": {
+              "type": "circle",
+              "size": "40x40",
+              "fill": "rgba(15,23,42,0.40)",
+              "border": "1px solid rgba(255,255,255,0.08)",
+              "backdropBlur": "24px",
+              "icon": "bell SVG 20x20 stroke #94A3B8"
+            },
+            "DashboardLink": {
+              "type": "text",
+              "content": "Dashboard",
+              "font": "Plus Jakarta Sans SemiBold 14px #94A3B8"
+            },
+            "ListItemBtn": {
+              "type": "button",
+              "variant": "primary",
+              "label": "✨ List Item",
+              "padding": "10px 24px",
+              "borderRadius": "12px",
+              "fill": "linear-gradient(135deg, #00C6FF, #0072FF)",
+              "font": "Outfit SemiBold 14px #FFFFFF",
+              "shadow": "0 4px 15px rgba(0,114,255,0.30)"
+            },
+            "UserAvatar": {
+              "type": "circle",
+              "size": "32x32",
+              "fill": "linear-gradient(90deg, #A18CD1, #FBC2EB)",
+              "font": "Outfit Bold 12px #FFFFFF",
+              "content": "First letter of name",
+              "shadow": "0 0 10px rgba(161,140,209,0.50)",
+              "wrapper": {
+                "padding": "4px",
+                "borderRadius": "9999px",
+                "border": "1px solid rgba(255,255,255,0.10)",
+                "fill": "rgba(15,23,42,0.40)",
+                "backdropBlur": "24px"
+              }
+            }
+          }
+        }
+      },
+      "states": {
+        "scrolled": {
+          "background": "rgba(3,7,18,0.95)",
+          "shadow": "0 10px 30px rgba(0,0,0,0.50)"
+        }
+      }
+    },
+
+    "GlassCard": {
+      "description": "Reusable glassmorphism card — used for listings, features, etc.",
+      "fill": "linear-gradient(145deg, rgba(30,41,59,0.40), rgba(15,23,42,0.60))",
+      "backdropBlur": "12px",
+      "border": "1px solid rgba(255,255,255,0.08)",
+      "borderRadius": "16px",
+      "overflow": "hidden",
+      "states": {
+        "hover": {
+          "transform": "translateY(-8px) scale(1.01)",
+          "border": "1px solid rgba(56,189,248,0.30)",
+          "shadow": "0 20px 40px -10px rgba(0,242,254,0.15), 0 0 20px rgba(79,172,254,0.10)",
+          "topLine": "1px linear-gradient(90deg, transparent, rgba(255,255,255,0.20), transparent)"
+        }
+      }
+    },
+
+    "GlassPanel": {
+      "description": "Heavier glass panel — used for dashboard sections, modals",
+      "fill": "rgba(15,23,42,0.40)",
+      "backdropBlur": "24px",
+      "border": "1px solid rgba(255,255,255,0.08)",
+      "shadow": "0 8px 32px rgba(0,0,0,0.37)"
+    },
+
+    "ButtonPrimary": {
+      "description": "Main CTA button with shimmer effect",
+      "height": "44px",
+      "padding": "10px 24px",
+      "borderRadius": "12px",
+      "fill": "linear-gradient(135deg, #00C6FF 0%, #0072FF 100%)",
+      "font": "Outfit SemiBold 14px #FFFFFF",
+      "shadow": "0 4px 15px rgba(0,114,255,0.30)",
+      "shimmer": "pseudo-element sweep left→right on hover",
+      "states": {
+        "hover": {
+          "transform": "translateY(-2px)",
+          "shadow": "0 8px 25px rgba(0,114,255,0.50), 0 0 15px rgba(0,198,255,0.40)"
+        },
+        "disabled": { "opacity": 0.5, "cursor": "not-allowed" }
+      },
+      "sizes": {
+        "sm": { "padding": "6px 12px",  "fontSize": "12px", "borderRadius": "8px" },
+        "md": { "padding": "10px 24px", "fontSize": "14px", "borderRadius": "12px" },
+        "lg": { "padding": "16px 32px", "fontSize": "16px", "borderRadius": "14px" }
+      }
+    },
+
+    "ButtonOutline": {
+      "description": "Secondary / ghost button",
+      "height": "44px",
+      "padding": "10px 24px",
+      "borderRadius": "12px",
+      "fill": "rgba(255,255,255,0.03)",
+      "border": "1px solid rgba(255,255,255,0.10)",
+      "font": "Outfit SemiBold 14px #FFFFFF",
+      "backdropBlur": "10px",
+      "states": {
+        "hover": {
+          "fill": "rgba(255,255,255,0.10)",
+          "border": "1px solid rgba(255,255,255,0.30)",
+          "transform": "translateY(-2px)",
+          "shadow": "0 4px 15px rgba(0,0,0,0.20)"
+        }
+      }
+    },
+
+    "InputField": {
+      "description": "Dark glassmorphism form input",
+      "height": "48px",
+      "padding": "12px 16px",
+      "borderRadius": "12px",
+      "fill": "rgba(15,23,42,0.50)",
+      "border": "1px solid rgba(255,255,255,0.08)",
+      "font": "Plus Jakarta Sans Regular 15px #FFFFFF",
+      "placeholder": { "color": "#64748B" },
+      "states": {
+        "focus": {
+          "fill": "rgba(15,23,42,0.80)",
+          "border": "1px solid #00F2FE",
+          "shadow": "0 0 0 3px rgba(0,242,254,0.15), inset 0 0 10px rgba(0,242,254,0.05)"
+        }
+      }
+    },
+
+    "InputLabel": {
+      "font": "Plus Jakarta Sans SemiBold 13px #94A3B8",
+      "textTransform": "uppercase",
+      "letterSpacing": "0.05em",
+      "marginBottom": "8px"
+    },
+
+    "StatusBadge": {
+      "description": "Pill badge for booking/listing status",
+      "padding": "4px 12px",
+      "borderRadius": "9999px",
+      "font": "Outfit Bold 10px uppercase tracking-wider",
+      "variants": {
+        "approved": { "fill": "rgba(16,185,129,0.20)",  "color": "#34D399", "border": "rgba(16,185,129,0.30)" },
+        "pending":  { "fill": "rgba(245,158,11,0.20)",  "color": "#FBBF24", "border": "rgba(245,158,11,0.30)" },
+        "rejected": { "fill": "rgba(239,68,68,0.20)",   "color": "#F87171", "border": "rgba(239,68,68,0.30)" },
+        "active":   { "fill": "rgba(0,242,254,0.20)",   "color": "#00F2FE", "border": "rgba(0,242,254,0.30)" },
+        "featured": { "fill": "linear-gradient(90deg, #00F2FE, #4FACFE)", "color": "#FFFFFF" }
+      }
+    },
+
+    "StatCard": {
+      "description": "Dashboard KPI card with glowing top border",
+      "padding": "24px",
+      "borderRadius": "16px",
+      "fill": "rgba(15,23,42,0.40)",
+      "backdropBlur": "24px",
+      "border": "1px solid rgba(255,255,255,0.08)",
+      "borderTopWidth": "2px",
+      "elements": {
+        "IconBadge": {
+          "size": "48x48",
+          "borderRadius": "12px",
+          "fill": "rgba(255,255,255,0.05)",
+          "border": "1px solid rgba(255,255,255,0.10)",
+          "fontSize": "24px"
+        },
+        "Value": {
+          "font": "Outfit Bold 36px",
+          "color": "accent color (cyan/purple/pink)",
+          "textShadow": "0 0 10px currentColor"
+        },
+        "Label": {
+          "font": "Plus Jakarta Sans Medium 14px #94A3B8",
+          "textTransform": "uppercase",
+          "letterSpacing": "0.05em"
+        },
+        "BgIcon": {
+          "position": "absolute bottom-right",
+          "fontSize": "64px",
+          "opacity": 0.05
+        }
+      },
+      "variants": {
+        "cyan":   { "borderTopColor": "#00F2FE", "valueColor": "#00F2FE", "shadow": "0 0 20px rgba(0,242,254,0.10)" },
+        "purple": { "borderTopColor": "#A18CD1", "valueColor": "#A18CD1", "shadow": "0 0 20px rgba(161,140,209,0.10)" },
+        "pink":   { "borderTopColor": "#FBC2EB", "valueColor": "#FBC2EB", "shadow": "0 0 20px rgba(251,194,235,0.10)" }
+      }
+    },
+
+    "ListingCard": {
+      "description": "Product card used in browse grid and homepage featured",
+      "width": "320px",
+      "borderRadius": "16px",
+      "overflow": "hidden",
+      "fill": "linear-gradient(145deg, rgba(30,41,59,0.40), rgba(15,23,42,0.60))",
+      "backdropBlur": "12px",
+      "border": "1px solid rgba(255,255,255,0.08)",
+      "sections": {
+        "ImageArea": {
+          "height": "224px",
+          "fill": "linear-gradient(135deg, #0F1F3D, #1A2D50)",
+          "overlay": "linear-gradient(to top, #030712, transparent) opacity:0.80",
+          "elements": {
+            "FeaturedBadge": {
+              "position": "top-left 12px",
+              "fill": "linear-gradient(90deg, #00F2FE, #4FACFE)",
+              "font": "Outfit Bold 10px #FFFFFF uppercase",
+              "padding": "4px 12px",
+              "borderRadius": "9999px",
+              "shadow": "0 0 10px rgba(0,242,254,0.50)"
+            },
+            "WishlistBtn": {
+              "position": "top-right 12px",
+              "size": "32x32",
+              "borderRadius": "9999px",
+              "fill": "rgba(15,23,42,0.40)",
+              "backdropBlur": "24px",
+              "icon": "♡ 16px #FFFFFF/70"
+            },
+            "LocationTag": {
+              "position": "bottom-left 12px",
+              "font": "Plus Jakarta Sans SemiBold 12px #FFFFFF/90",
+              "icon": "📍 cyan"
+            }
+          }
+        },
+        "CardBody": {
+          "padding": "20px",
+          "elements": {
+            "Title": {
+              "font": "Plus Jakarta Sans SemiBold 16px #FFFFFF",
+              "lineClamp": 2,
+              "hoverColor": "#00F2FE"
+            },
+            "Meta": {
+              "font": "Plus Jakarta Sans Medium 12px #94A3B8",
+              "items": ["★ 4.8 amber", "· separator", "Category pill bg:rgba(255,255,255,0.10)"]
+            },
+            "PriceRow": {
+              "borderTop": "1px solid rgba(255,255,255,0.10)",
+              "paddingTop": "16px",
+              "label": { "font": "Outfit SemiBold 10px #64748B uppercase tracking-wider" },
+              "value": { "font": "Outfit Bold 18px #FFFFFF" },
+              "unit":  { "font": "Plus Jakarta Sans Regular 12px #64748B" },
+              "ArrowBtn": {
+                "size": "40x40",
+                "borderRadius": "9999px",
+                "fill": "rgba(15,23,42,0.40)",
+                "backdropBlur": "24px",
+                "icon": "→ #00F2FE",
+                "hoverFill": "#00F2FE",
+                "hoverIconColor": "#030712"
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "CategoryCard": {
+      "description": "Category grid card on homepage",
+      "minHeight": "200px",
+      "padding": "32px",
+      "borderRadius": "16px",
+      "fill": "linear-gradient(145deg, rgba(30,41,59,0.40), rgba(15,23,42,0.60))",
+      "backdropBlur": "12px",
+      "border": "1px solid rgba(255,255,255,0.08)",
+      "layout": "column center",
+      "elements": {
+        "IconCircle": {
+          "size": "80x80",
+          "borderRadius": "9999px",
+          "fill": "rgba(255,255,255,0.05)",
+          "shadow": "0 0 15px rgba(255,255,255,0.05)",
+          "fontSize": "36px",
+          "hoverFill": "rgba(255,255,255,0.10)",
+          "hoverScale": 1.10
+        },
+        "Label": {
+          "font": "Plus Jakarta Sans SemiBold 16px #FFFFFF",
+          "letterSpacing": "0.025em",
+          "marginTop": "24px"
+        },
+        "Explore": {
+          "font": "Plus Jakarta Sans Regular 12px #64748B",
+          "content": "Explore →",
+          "opacity": 0,
+          "hoverOpacity": 1,
+          "hoverTranslateY": "0 (from 8px)"
+        }
+      }
+    },
+
+    "SearchBar": {
+      "description": "Hero search bar — glass pill with category + text + CTA",
+      "maxWidth": "768px",
+      "padding": "8px",
+      "borderRadius": "16px",
+      "fill": "rgba(15,23,42,0.40)",
+      "backdropBlur": "24px",
+      "border": "1px solid rgba(56,189,248,0.30)",
+      "shadow": "0 20px 50px rgba(0,0,0,0.50)",
+      "layout": "row",
+      "elements": {
+        "CategorySelect": {
+          "padding": "16px 20px",
+          "font": "Plus Jakarta Sans Medium 14px #FFFFFF",
+          "fill": "transparent",
+          "border": "none"
+        },
+        "Divider": { "width": "1px", "height": "32px", "fill": "rgba(255,255,255,0.10)" },
+        "TextInput": {
+          "flex": 1,
+          "padding": "16px",
+          "font": "Plus Jakarta Sans Regular 15px #FFFFFF",
+          "placeholder": "Search listings... (e.g. 2BR flat Bahawalpur)",
+          "placeholderColor": "rgba(255,255,255,0.30)",
+          "fill": "transparent",
+          "border": "none"
+        },
+        "SearchBtn": {
+          "padding": "16px 32px",
+          "margin": "4px",
+          "borderRadius": "12px",
+          "fill": "linear-gradient(135deg, #00C6FF, #0072FF)",
+          "font": "Outfit SemiBold 15px #FFFFFF",
+          "shadow": "0 4px 15px rgba(0,114,255,0.30)"
+        }
+      }
+    },
+
+    "CityTag": {
+      "description": "Quick-filter pill tags below search bar",
+      "padding": "8px 16px",
+      "borderRadius": "9999px",
+      "fill": "rgba(15,23,42,0.40)",
+      "backdropBlur": "24px",
+      "border": "1px solid rgba(255,255,255,0.08)",
+      "font": "Plus Jakarta Sans SemiBold 12px rgba(255,255,255,0.80)",
+      "gap": "8px",
+      "states": {
+        "hover": {
+          "color": "#FFFFFF",
+          "border": "1px solid #00F2FE",
+          "fill": "rgba(255,255,255,0.10)"
+        }
+      }
+    },
+
+    "AlertBanner": {
+      "description": "Success/info flash message",
+      "padding": "16px 20px",
+      "borderRadius": "12px",
+      "borderLeft": "4px solid",
+      "fill": "rgba(15,23,42,0.40)",
+      "backdropBlur": "24px",
+      "layout": "row gap:12px",
+      "elements": {
+        "IconCircle": { "size": "32x32", "borderRadius": "9999px", "fill": "accent/20", "font": "16px" },
+        "Message": { "font": "Plus Jakarta Sans Medium 15px #FFFFFF" }
+      },
+      "variants": {
+        "success": { "borderColor": "#00F2FE", "iconFill": "rgba(0,242,254,0.20)", "iconColor": "#00F2FE" },
+        "error":   { "borderColor": "#EF4444", "iconFill": "rgba(239,68,68,0.20)",  "iconColor": "#F87171" }
+      }
+    },
+
+    "UserDropdown": {
+      "description": "Profile dropdown menu",
+      "width": "224px",
+      "borderRadius": "16px",
+      "fill": "rgba(15,23,42,0.40)",
+      "backdropBlur": "24px",
+      "border": "1px solid rgba(56,189,248,0.30)",
+      "shadow": "0 10px 40px rgba(0,0,0,0.80)",
+      "sections": {
+        "Header": {
+          "padding": "12px 16px",
+          "borderBottom": "1px solid rgba(255,255,255,0.10)",
+          "fill": "rgba(255,255,255,0.05)",
+          "emailLabel": { "font": "Plus Jakarta Sans Medium 12px #64748B" },
+          "emailValue": { "font": "Plus Jakarta Sans SemiBold 14px #FFFFFF" }
+        },
+        "MenuItems": {
+          "padding": "8px",
+          "gap": "4px",
+          "item": {
+            "padding": "8px 12px",
+            "borderRadius": "12px",
+            "font": "Plus Jakarta Sans Medium 14px #94A3B8",
+            "hoverFill": "rgba(255,255,255,0.10)",
+            "hoverColor": "#FFFFFF"
+          }
+        },
+        "Footer": {
+          "borderTop": "1px solid rgba(255,255,255,0.10)",
+          "padding": "8px",
+          "signOutColor": "#F87171",
+          "signOutHoverFill": "rgba(239,68,68,0.10)"
+        }
+      }
+    },
+
+    "BookingCard": {
+      "description": "Booking item in dashboard renter/host sections",
+      "padding": "20px",
+      "borderRadius": "16px",
+      "fill": "rgba(255,255,255,0.05)",
+      "border": "1px solid rgba(255,255,255,0.05)",
+      "states": {
+        "hover": {
+          "fill": "rgba(255,255,255,0.10)",
+          "border": "1px solid rgba(255,255,255,0.20)"
+        }
+      },
+      "elements": {
+        "Title": { "font": "Plus Jakarta Sans Bold 15px #FFFFFF" },
+        "Renter": { "font": "Plus Jakarta Sans Medium 13px #94A3B8" },
+        "Dates":  { "font": "Plus Jakarta Sans Regular 12px #94A3B8" },
+        "Amount": { "font": "Outfit Bold 14px #FFFFFF" },
+        "ApproveBtn": {
+          "padding": "6px 12px",
+          "borderRadius": "8px",
+          "fill": "rgba(16,185,129,0.20)",
+          "color": "#34D399",
+          "border": "rgba(16,185,129,0.30)",
+          "font": "Outfit Bold 11px uppercase"
+        },
+        "RejectBtn": {
+          "padding": "6px 12px",
+          "borderRadius": "8px",
+          "fill": "rgba(239,68,68,0.10)",
+          "color": "#F87171",
+          "font": "Outfit Bold 11px uppercase"
+        }
+      }
+    },
+
+    "ProgressStepper": {
+      "description": "3-step wizard progress bar in Create Listing",
+      "maxWidth": "512px",
+      "elements": {
+        "TrackBg": { "height": "4px", "fill": "rgba(255,255,255,0.10)", "borderRadius": "2px" },
+        "TrackActive": {
+          "height": "4px",
+          "fill": "linear-gradient(90deg, #00F2FE, #A18CD1)",
+          "shadow": "0 0 15px rgba(0,242,254,0.60)",
+          "borderRadius": "2px",
+          "transition": "width 500ms ease"
+        },
+        "StepCircle": {
+          "size": "48x48",
+          "borderRadius": "9999px",
+          "states": {
+            "inactive": { "fill": "#0A0F1E", "border": "2px solid rgba(255,255,255,0.10)", "color": "#64748B" },
+            "active":   { "fill": "linear-gradient(135deg, #00F2FE, #4FACFE)", "shadow": "0 0 20px rgba(0,242,254,0.50)", "color": "#FFFFFF" }
+          },
+          "font": "Outfit Bold 18px"
+        },
+        "StepLabel": {
+          "font": "Outfit Bold 11px uppercase tracking-widest",
+          "states": {
+            "inactive": { "color": "#64748B" },
+            "active":   { "color": "#00F2FE" }
+          }
+        }
+      }
+    },
+
+    "ChatBubble": {
+      "description": "Message bubble in inbox chat",
+      "maxWidth": "75%",
+      "padding": "12px 20px",
+      "borderRadius": "16px",
+      "font": "Plus Jakarta Sans Regular 14px #FFFFFF",
+      "lineHeight": 1.6,
+      "variants": {
+        "sent": {
+          "fill": "#4FACFE",
+          "borderRadius": "16px 16px 0 16px",
+          "shadow": "0 5px 20px rgba(59,130,246,0.30)"
+        },
+        "received": {
+          "fill": "rgba(255,255,255,0.10)",
+          "border": "1px solid rgba(255,255,255,0.10)",
+          "borderRadius": "16px 16px 16px 0"
+        }
+      },
+      "timestamp": { "font": "Plus Jakarta Sans Medium 10px #64748B" }
+    },
+
+    "AdminSidebar": {
+      "description": "Left sidebar for admin panel",
+      "width": "240px",
+      "fill": "rgba(15,23,42,0.40)",
+      "backdropBlur": "24px",
+      "borderRight": "1px solid rgba(56,189,248,0.30)",
+      "borderRadius": "0 32px 32px 0",
+      "padding": "24px 0",
+      "navItem": {
+        "padding": "12px 16px",
+        "borderRadius": "12px",
+        "font": "Plus Jakarta Sans Medium 14px",
+        "gap": "12px",
+        "states": {
+          "default": { "color": "rgba(255,255,255,0.70)" },
+          "active": {
+            "fill": "accent/20",
+            "border": "1px solid accent/30",
+            "shadow": "0 0 15px accent/10",
+            "color": "accent"
+          },
+          "hover": { "fill": "rgba(255,255,255,0.05)", "color": "#FFFFFF" }
+        }
+      },
+      "badge": {
+        "size": "auto",
+        "padding": "2px 8px",
+        "borderRadius": "9999px",
+        "fill": "accent",
+        "font": "Outfit Bold 11px #FFFFFF",
+        "shadow": "0 0 10px accent/50"
+      }
+    }
+  }
+}
